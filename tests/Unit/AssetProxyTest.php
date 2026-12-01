@@ -25,6 +25,8 @@ class Asset_Proxy_WP_Error_Stub {}
 
 beforeEach(function (): void {
     require_once dirname(__DIR__, 2).'/inc/class-asset-proxy.php';
+    // Another test file may have created the singleton; forget it so each test registers its own hooks.
+    (new ReflectionProperty(Asset_Proxy::class, 'instance'))->setValue(null, null);
     when('add_action')->justReturn(true);
     stubs([
         'home_url' => 'https://www.example.test/',

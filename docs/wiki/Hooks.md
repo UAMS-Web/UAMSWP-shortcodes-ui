@@ -19,8 +19,6 @@ add_filter('uams_shortcodes_shortcode_tag', function (string $tag, string $class
 
 ## PDF and the asset proxy
 
-**Note:** in v0.7.0 the plugin never loads the asset proxy, so only `uams_shortcodes_pdf_enable_cors_proxy` (which adds the checkbox) and `uams_shortcodes_pdf_asset_proxy_url` (which sets the address the viewer asks) take effect. The three `uams_shortcodes_asset_proxy_*` filters are read by the proxy itself and have no effect until it is loaded ([#160](https://github.com/UAMS-Web/UAMSWP-shortcodes-ui/issues/160)).
-
 | Hook | Type | Receives | Effect |
 | --- | --- | --- | --- |
 | `uams_shortcodes_pdf_enable_cors_proxy` | filter | `bool`, `false` by default | `true` adds the **Proxy through local domain?** option to `[pdf]` and, once the proxy is loaded, lets it answer. A `proxy` attribute is ignored while this is `false`. |

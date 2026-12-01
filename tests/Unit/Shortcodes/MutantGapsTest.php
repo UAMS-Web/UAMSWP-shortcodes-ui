@@ -8,31 +8,33 @@
  * attribute parser, the text of a plain mention in the preview hooks, and the
  * field the PDF proxy filter adds.
  *
- * Mutants no input can kill carry a `@pest-mutate-ignore` comment in `inc/shortcodes`,
- * each with its reason. A mutator that rewrites the commented statement itself
- * (`break`, `return`) is ignored only by a comment on the same line, which the plugin
- * matches by line number; a comment above such a statement does not stop it.
- * `$return .=` takes the comment on the line above:
+ * Mutants no input can kill carry a `@pest-mutate-ignore` comment in `inc/`, each with its
+ * reason, and each hides exactly one mutant of each mutator it names: the breadth check
+ * (`.claude/skills/pest-testing/scripts/check-mutate-ignore-breadth.php`) reports one that
+ * hides none or more. A comment hides what its node contains, and a comment on a line hides
+ * the nodes that start on that line, so place it where only the one mutant sits. Where one
+ * node holds a second mutant of the same mutator, the code is split (`$icon_parts` in Alert,
+ * `$baseurl` in Asset_Proxy) or the comparison is made strict, which leaves no mutant to hide.
  * - `BreakToContinue` on a `break` that ends a `switch` case: PHP treats `continue`
- *   inside a `switch` as `break`.
+ *   inside a `switch` as `break`. In GoogleDocs, ProgressBar, ThreeColumn and TwoColumn the
+ *   comment sits above the `case` label that holds the `break`; in Image_Comparison it follows
+ *   the `break` on its line.
  * - `ConcatEqualToEqual` on `$return .=` in LiveWhale and LiveWhale_Widget, and on
  *   `$output .=` in RSS_Posts: the variable is still the empty string on that line.
  * - `EqualToIdentical` and `NotEqualToNotIdentical` on a comparison of a shortcode
  *   attribute, the view or a feed item count with a string or integer literal in
- *   Callout, LiveWhale, Panel, RSS_Posts and TextBox: both sides are strings (or
- *   integers), so `==` and `===` agree.
+ *   Callout, LiveWhale, Panel and TextBox: both sides are strings (or integers), so `==`
+ *   and `===` agree. The same comparisons in Callout, Panel and RSS_Posts that were
+ *   hidden before are strict now.
  * - `RemoveEarlyReturn` in Instagram and Twitter reversal: the code below the guard
  *   returns content without the markers unchanged. For the same reason `FalseToTrue`
- *   and `IdenticalToNotIdentical` on the guard's `stripos(...) === false` tests in
- *   those two classes change only whether that code runs, and `FalseToTrue` on the
- *   `stripos(...) !== false` guard in Facebook: the patterns below it need a
+ *   on the `stripos(...) === false` guard in Twitter, and on the `stripos(...) !== false`
+ *   guard in Facebook, changes only whether that code runs: the patterns below it need a
  *   `<script>` tag, so they match nothing without one.
  * - `RemoveEarlyReturn` on the `! $type` guard in `GoogleDocs::callback()`: without it the
  *   type is `false`, no `switch` case matches, and the default case returns `''`.
  * - `DecrementInteger` on `continue 2` in `GoogleDocs::reversal()`: the `switch` is the last
  *   statement of the loop body, so `continue 1` ends the iteration the same way.
- * - `FalseToTrue` on `get_document_type()`'s `return false`: the file declares no strict types,
- *   so `true` is coerced to `"1"`, which matches no `switch` case.
  * - `RemoveBooleanCast` on `Asset_Proxy::is_enabled()`, and `RemoveStringCast` in
  *   `Asset_Proxy::allowed_hosts()` and `fetch_asset()`: the file declares no strict
  *   types, so PHP coerces the return value and the argument the same way. The
@@ -44,6 +46,9 @@
  *   Panel: the id suffix is random, and no test can see which range it came from.
  * - `IncrementInteger` on the limit of `explode('-', $icon, 2)` in Alert: no icon
  *   name holds a second hyphen, so a limit of 3 splits the same way.
+ * - `TrueToFalse` on the include-path argument of `file_get_contents()` in
+ *   `Shortcode::uams_shortcodes_get_contents()`: every caller passes an absolute path under
+ *   `UAMS_SHORTCAKES_PATH`, which PHP opens without searching the include path.
  *
  * @see inc/shortcodes
  */

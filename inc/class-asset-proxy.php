@@ -63,7 +63,9 @@ class Asset_Proxy
         $upload_dir = wp_get_upload_dir();
 
         // @pest-mutate-ignore: EmptyStringToNotEmpty
-        foreach ([home_url(), site_url(), $upload_dir['baseurl'] ?? ''] as $url) {
+        $baseurl = $upload_dir['baseurl'] ?? '';
+
+        foreach ([home_url(), site_url(), $baseurl] as $url) {
             // @codingStandardsIgnoreStart
             // @pest-mutate-ignore: RemoveStringCast
             $host = parse_url((string) $url, PHP_URL_HOST);

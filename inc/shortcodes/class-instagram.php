@@ -25,9 +25,9 @@ class Instagram extends Shortcode
     public static function reversal($content)
     {
 
-        // @pest-mutate-ignore: IdenticalToNotIdentical, FalseToTrue
-        if (stripos($content, '<script') === false && stripos($content, '<iframe') === false && stripos($content, 'class="instagram-media') === false) {
-            return $content; // @pest-mutate-ignore: RemoveEarlyReturn
+        // @pest-mutate-ignore: RemoveEarlyReturn
+        if (! preg_match('/<script|<iframe|class="instagram-media/i', $content)) {
+            return $content;
         }
 
         $needle = '#<blockquote class="instagram-media.+<a href="(https://(www\.)?instagram\.com/p/[^/]+/)"[^>]+>.+(?=</blockquote>)</blockquote>\n?(<script[^>]+src="//platform\.instagram\.com/[^>]+></script>)?#';

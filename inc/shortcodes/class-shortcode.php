@@ -50,7 +50,8 @@ abstract class Shortcode
      */
     public static function uams_shortcodes_get_contents($url)
     {
-        $contents = file_get_contents($url, true); // @pest-mutate-ignore: TrueToFalse
+        // @pest-mutate-ignore: TrueToFalse
+        $contents = file_get_contents($url, true);
 
         return $contents ?: null;
     }

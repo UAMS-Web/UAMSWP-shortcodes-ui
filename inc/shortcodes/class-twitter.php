@@ -27,7 +27,7 @@ class Twitter extends Shortcode
 
         // @pest-mutate-ignore: FalseToTrue
         if (stripos($content, '<script') === false) {
-            return $content; // @pest-mutate-ignore: RemoveEarlyReturn
+            return $content;
         }
 
         $needle = '#<blockquote class="twitter-(tweet|video).+<a href="(https://twitter\.com/[^/]+/status/[^/]+)">.+(?=</blockquote>)</blockquote>\n?<script[^>]+src="//platform\.twitter\.com/widgets\.js"[^>]+></script>#';

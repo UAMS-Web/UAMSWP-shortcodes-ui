@@ -142,10 +142,8 @@ class Panel extends Shortcode
             $type = 'panel-default';
         }
 
-        // @pest-mutate-ignore: EqualToIdentical
         if ($attrs['style'] == 'noborder') {
             $style = 'noborder';
-            // @pest-mutate-ignore: EqualToIdentical
         } elseif ($attrs['style'] == 'simple') {
             $style = 'simple';
         } else {

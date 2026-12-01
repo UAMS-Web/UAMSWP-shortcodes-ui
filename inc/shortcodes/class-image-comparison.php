@@ -85,7 +85,7 @@ class Image_Comparison extends Shortcode
 
             case 'mostlyright':
                 $attrs['position'] = 90;
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
         }
 

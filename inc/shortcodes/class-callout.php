@@ -418,7 +418,6 @@ class Callout extends Shortcode
         }
 
         $mediaposition = '';
-        // @pest-mutate-ignore: EqualToIdentical
         if ($attrs['mediaposition'] == 'left') {
             $mediaposition = 'media-left';
         } elseif ($attrs['mediaposition'] == 'right') {
@@ -476,7 +475,6 @@ class Callout extends Shortcode
 
         if ($attrs['type'] === 'vid') {
 
-            // @pest-mutate-ignore: EqualToIdentical
             if (! empty($attrs['youtube']) && ($attrs['vidtype'] == 'youtube')) {
 
                 if (preg_match("/youtu.be\/[a-z1-9.-_]+/", $attrs['youtube'])) {

@@ -106,14 +106,14 @@ class ProgressBar extends Shortcode
             case 'display-value':
                 $style = null;
                 $sr = null;
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
             case 'progress-striped':
 
             case 'progress-striped active':
                 $style = $attrs['style'];
                 $sr = 'sr-only';
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
             default:
                 $style = null;

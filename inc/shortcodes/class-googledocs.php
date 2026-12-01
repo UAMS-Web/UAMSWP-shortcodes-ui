@@ -90,7 +90,7 @@ class GoogleDocs extends Shortcode
                             (! empty($iframe->attrs['height']) ? ' height='.intval($iframe->attrs['height']) : '').
                             (! empty($iframe->attrs['width']) ? ' width='.intval($iframe->attrs['width']) : '').
                             ']';
-                        break; // @pest-mutate-ignore: BreakToContinue
+                        break;
                     case 'spreadsheet':
                     case 'spreadsheets':
                         parse_str(html_entity_decode($parsed_from_url['query_string']), $query_vars);
@@ -122,12 +122,12 @@ class GoogleDocs extends Shortcode
                             (! empty($iframe->attrs['height']) ? ' height='.intval($iframe->attrs['height']) : '').
                             (! empty($iframe->attrs['width']) ? ' width='.intval($iframe->attrs['width']) : '').
                             ']';
-                        break; // @pest-mutate-ignore: BreakToContinue
+                        break;
                     case 'map':
                     case 'maps':
                         parse_str(html_entity_decode($parsed_from_url['query_string']), $query_vars);
                         if (empty($query_vars['mid'])) {
-                            continue 2; // @pest-mutate-ignore: DecrementInteger
+                            continue 2;
                         }
 
                         $replacement_url = add_query_arg(
@@ -150,7 +150,7 @@ class GoogleDocs extends Shortcode
                             (! empty($iframe->attrs['height']) ? ' height='.intval($iframe->attrs['height']) : '').
                             (! empty($iframe->attrs['width']) ? ' width='.intval($iframe->attrs['width']) : '').
                             ']';
-                        break; // @pest-mutate-ignore: BreakToContinue
+                        break;
                 } // End switch().
             }
 
@@ -171,7 +171,7 @@ class GoogleDocs extends Shortcode
         // A URL on a host that is not Google has no document type, so the type check covers the host too.
         $type = self::get_document_type($attrs['url']);
         if (! $type) {
-            return ''; // @pest-mutate-ignore: RemoveEarlyReturn
+            return '';
         }
 
         $iframe_classes = "uams-shortcodes-googledocs-{$type}".
@@ -226,11 +226,11 @@ class GoogleDocs extends Shortcode
                     $attrs['url'].'/viewform'
                 );
                 $inner_content = 'Loading...';
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
             case 'map':
             case 'fusiontable':
                 $url = $attrs['url'];
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
             default:
                 return '';
         } // End switch().
@@ -288,7 +288,7 @@ class GoogleDocs extends Shortcode
         $parsed_url = self::parse_from_url($url);
 
         if (! $parsed_url) {
-            return false; // @pest-mutate-ignore: FalseToTrue
+            return false;
         }
 
         // Sometimes the document type path part is plural, sometimes singular. Remove the trailing "s" to normalize this.

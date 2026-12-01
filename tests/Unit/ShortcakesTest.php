@@ -12,6 +12,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
+use UAMS_Shortcakes\Asset_Proxy;
 use UAMS_Shortcakes\Shortcodes\Alert;
 use UAMS_Shortcakes\Shortcodes\Shortcode;
 
@@ -65,7 +66,17 @@ function setLoaderProperty(UAMS_Shortcakes $loader, string $property, mixed $val
     (new ReflectionProperty(UAMS_Shortcakes::class, $property))->setValue($loader, $value);
 }
 
+/**
+ * Forget the proxy's singleton, so the next get_instance() registers its hooks again.
+ */
+function resetAssetProxyInstance(): void
+{
+    require_once dirname(__DIR__, 2).'/inc/class-asset-proxy.php';
+    (new ReflectionProperty(Asset_Proxy::class, 'instance'))->setValue(null, null);
+}
+
 beforeEach(function (): void {
+    resetAssetProxyInstance();
     FakeLoaderShortcode::$calls = [];
     // get_instance() would register hooks and enqueue assets, so build the
     // object without it. No shortcode class is registered on it.
@@ -288,6 +299,23 @@ it('registers its hooks and assets when the instance is first created', function
         ->and($hooks)->toContain('init', 'pre_kses', 'widget_text', 'wp_ajax_shortcake_bakery_embed_reverse');
 });
 
+it('registers the asset proxy AJAX handlers when the loader sets up its actions', function (): void {
+    $hooks = [];
+    when('add_action')->alias(function (string $hook) use (&$hooks): void {
+        $hooks[] = $hook;
+    });
+
+    (new ReflectionMethod(UAMS_Shortcakes::class, 'setup_actions'))->invoke($this->shortcakes);
+    foreach (spl_autoload_functions() as $loader) {
+        if ($loader instanceof Closure && (new ReflectionFunction($loader))->getClosureThis() === $this->shortcakes) {
+            spl_autoload_unregister($loader);
+        }
+    }
+
+    expect($hooks)->toContain('wp_ajax_uams_shortcodes_asset_proxy', 'wp_ajax_nopriv_uams_shortcodes_asset_proxy')
+        ->and(Asset_Proxy::get_instance())->toBeInstanceOf(Asset_Proxy::class);
+});
+
 it('registers every action the loader listens to, and its class autoloader', function (): void {
     $hooks = [];
     when('add_action')->alias(function (string $hook) use (&$hooks): void {
@@ -311,6 +339,8 @@ it('registers every action the loader listens to, and its class autoloader', fun
         'wp_ajax_shortcake_bakery_embed_reverse',
         'enqueue_shortcode_ui',
         'wp_enqueue_scripts',
+        'wp_ajax_uams_shortcodes_asset_proxy',
+        'wp_ajax_nopriv_uams_shortcodes_asset_proxy',
     ])
         ->and($registered)->toHaveCount(1)
         ->and(spl_autoload_functions())->toBe($before);

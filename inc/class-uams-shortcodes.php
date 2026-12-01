@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use UAMS_Shortcakes\Asset_Proxy;
 use UAMS_Shortcakes\Shortcodes\Alert;
 use UAMS_Shortcakes\Shortcodes\BaseButton;
 use UAMS_Shortcakes\Shortcodes\Button;
@@ -131,6 +132,10 @@ class UAMS_Shortcakes
 
         add_action('enqueue_shortcode_ui', $this->action_enqueue_scripts(...));
         add_action('wp_enqueue_scripts', $this->action_enqueue_scripts(...));
+
+        // The autoloader above covers only the shortcode namespace, so the [pdf] proxy's AJAX handlers are loaded here.
+        require_once __DIR__.'/class-asset-proxy.php';
+        Asset_Proxy::get_instance();
     }
 
     /**

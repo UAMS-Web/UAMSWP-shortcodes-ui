@@ -106,11 +106,12 @@ function rssFeed(array $items): object
 
         public function __construct(private array $items) {}
 
-        public function get_item_quantity(string|int $max): int
+        // The same signature as WordPress' bundled SimplePie, which takes an int.
+        public function get_item_quantity(int $max): int
         {
-            $this->requested = (int) $max;
+            $this->requested = $max;
 
-            return min(count($this->items), (int) $max);
+            return min(count($this->items), $max);
         }
 
         public function get_items(int $start, int $count): array

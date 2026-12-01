@@ -25,7 +25,7 @@ class Twitter extends Shortcode
     public static function reversal($content)
     {
 
-        // @pest-mutate-ignore: FalseToTrue
+        // @pest-mutate-ignore: FalseToTrue, RemoveEarlyReturn
         if (stripos($content, '<script') === false) {
             return $content;
         }

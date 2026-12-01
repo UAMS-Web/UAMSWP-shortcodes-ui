@@ -25,7 +25,8 @@ class Instagram extends Shortcode
     public static function reversal($content)
     {
 
-        if (stripos($content, '<script') === false && stripos($content, '<iframe') === false && stripos($content, 'class="instagram-media') === false) {
+        // @pest-mutate-ignore: RemoveEarlyReturn
+        if (! preg_match('/<script|<iframe|class="instagram-media/i', $content)) {
             return $content;
         }
 

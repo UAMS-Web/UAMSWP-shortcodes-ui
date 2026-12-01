@@ -142,9 +142,9 @@ class Panel extends Shortcode
             $type = 'panel-default';
         }
 
-        if ($attrs['style'] == 'noborder') {
+        if ($attrs['style'] === 'noborder') {
             $style = 'noborder';
-        } elseif ($attrs['style'] == 'simple') {
+        } elseif ($attrs['style'] === 'simple') {
             $style = 'simple';
         } else {
             $style = null;

@@ -418,13 +418,13 @@ class Callout extends Shortcode
         }
 
         $mediaposition = '';
-        if ($attrs['mediaposition'] == 'left') {
+        if ($attrs['mediaposition'] === 'left') {
             $mediaposition = 'media-left';
-        } elseif ($attrs['mediaposition'] == 'right') {
+        } elseif ($attrs['mediaposition'] === 'right') {
             $mediaposition = 'media-right';
-        } elseif ($attrs['mediaposition'] == 'top') {
+        } elseif ($attrs['mediaposition'] === 'top') {
             $mediaposition = 'media-top';
-        } elseif ($attrs['mediaposition'] == 'bottom') {
+        } elseif ($attrs['mediaposition'] === 'bottom') {
             $mediaposition = 'media-bottom';
         }
 
@@ -475,7 +475,7 @@ class Callout extends Shortcode
 
         if ($attrs['type'] === 'vid') {
 
-            if (! empty($attrs['youtube']) && ($attrs['vidtype'] == 'youtube')) {
+            if (! empty($attrs['youtube']) && ($attrs['vidtype'] === 'youtube')) {
 
                 if (preg_match("/youtu.be\/[a-z1-9.-_]+/", $attrs['youtube'])) {
                     preg_match("/youtu.be\/([a-z1-9.-_]+)/", $attrs['youtube'], $matches);
@@ -486,13 +486,13 @@ class Callout extends Shortcode
                     $vidsrc = 'http://www.youtube.com/embed/'.$matches[1].'?modestbranding=0&autohide=1&showinfo=0';
                     $vidembed = '<iframe class="embed-responsive-item '.$mediaposition.'" src="'.esc_url($vidsrc).'"></iframe>';
                 }
-            } elseif (! empty($attrs['vimeo']) && ($attrs['vidtype'] == 'vimeo')) {
+            } elseif (! empty($attrs['vimeo']) && ($attrs['vidtype'] === 'vimeo')) {
                 if (preg_match("/vimeo.com\/[1-9.-_]+/", $attrs['vimeo'])) {
                     preg_match("/vimeo.com\/([1-9.-_]+)/", $attrs['vimeo'], $matches);
                     $vidsrc = 'http://player.vimeo.com/video/'.$matches[1].'?badge=0&byline=0&portrait=0&title=0';
                     $vidembed = '<iframe class="embed-responsive-item '.$mediaposition.'" src="'.esc_url($vidsrc).'"></iframe>';
                 }
-            } elseif (! empty($attrs['vidsource']) && ($attrs['vidtype'] == 'other' && ! empty($attrs['fallbackimg']))) {
+            } elseif (! empty($attrs['vidsource']) && ($attrs['vidtype'] === 'other' && ! empty($attrs['fallbackimg']))) {
                 if ($attrs['autoplay'] == true) {
                     $autoplay = 'autoplay loop muted';
                 }

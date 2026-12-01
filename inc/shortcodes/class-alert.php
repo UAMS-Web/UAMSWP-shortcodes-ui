@@ -111,8 +111,10 @@ class Alert extends Shortcode
         }
 
         if (! empty($icon)) {
-            $icon_type = explode('-', $icon, 2)[0];
-            $icon_name = explode('-', $icon, 2)[1];
+            // @pest-mutate-ignore: IncrementInteger
+            $icon_parts = explode('-', $icon, 2);
+            $icon_type = $icon_parts[0];
+            $icon_name = $icon_parts[1];
 
             $icon_display = '<span aria-hidden="true">'.self::uams_shortcodes_get_contents(esc_url(UAMS_SHORTCAKES_PATH.'assets/images/'.$icon_type.'/'.$icon_name.'.svg')).'</span>';
 

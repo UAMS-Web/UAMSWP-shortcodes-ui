@@ -95,22 +95,22 @@ class TwoColumn extends Shortcode
             case 'half-half':
                 $col1 = 'col-lg-6 col-md-6 col-sm-6 col-xs-12';
                 $col2 = 'col-lg-6 col-md-6 col-sm-6 col-xs-12';
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
             case 'third-twothirds':
                 $col1 = 'col-lg-4 col-md-4 col-sm-4 col-xs-12';
                 $col2 = 'col-lg-8 col-md-8 col-sm-8 col-xs-12';
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
             case 'quarter-threequarters':
                 $col1 = 'col-lg-3 col-md-3 col-sm-3 col-xs-12';
                 $col2 = 'col-lg-9 col-md-9 col-sm-9 col-xs-12';
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
             case 'twothirds-third':
                 $col1 = 'col-lg-8 col-md-8 col-sm-8 col-xs-12';
                 $col2 = 'col-lg-4 col-md-4 col-sm-4 col-xs-12';
-                break; // @pest-mutate-ignore: BreakToContinue
+                break;
 
             case 'threequarters-quarter':
                 $col1 = 'col-lg-9 col-md-9 col-sm-9 col-xs-12';

@@ -16,8 +16,9 @@
  * node holds a second mutant of the same mutator, the code is split (`$icon_parts` in Alert,
  * `$baseurl` in Asset_Proxy) or the comparison is made strict, which leaves no mutant to hide.
  * - `BreakToContinue` on a `break` that ends a `switch` case: PHP treats `continue`
- *   inside a `switch` as `break`. In GoogleDocs and ProgressBar the comment sits above the
- *   `case` label that holds the `break`; in Image_Comparison it follows the `break` on its line.
+ *   inside a `switch` as `break`. In GoogleDocs, ProgressBar, ThreeColumn and TwoColumn the
+ *   comment sits above the `case` label that holds the `break`; in Image_Comparison it follows
+ *   the `break` on its line.
  * - `ConcatEqualToEqual` on `$return .=` in LiveWhale and LiveWhale_Widget, and on
  *   `$output .=` in RSS_Posts: the variable is still the empty string on that line.
  * - `EqualToIdentical` and `NotEqualToNotIdentical` on a comparison of a shortcode

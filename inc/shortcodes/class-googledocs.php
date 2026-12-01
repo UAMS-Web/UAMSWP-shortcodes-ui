@@ -93,6 +93,7 @@ class GoogleDocs extends Shortcode
                             ']';
                         break;
                     case 'spreadsheet':
+                        // @pest-mutate-ignore: BreakToContinue
                     case 'spreadsheets':
                         parse_str(html_entity_decode($parsed_from_url['query_string']), $query_vars);
                         $replacement_url = 'https://docs.google.com/spreadsheets/d/'.$parsed_from_url['embed_id'];
@@ -103,6 +104,7 @@ class GoogleDocs extends Shortcode
                             (! empty($query_vars['headers']) && $query_vars['headers'] !== 'false' ? ' headers="true"' : '').
                             ']';
                         break;
+                        // @pest-mutate-ignore: BreakToContinue
                     case 'presentation':
                         parse_str(html_entity_decode($parsed_from_url['query_string']), $query_vars);
                         $replacement_url = 'https://docs.google.com/presentation/d/'.$parsed_from_url['embed_id'];
@@ -126,6 +128,7 @@ class GoogleDocs extends Shortcode
                             ']';
                         break;
                     case 'map':
+                        // @pest-mutate-ignore: BreakToContinue
                     case 'maps':
                         parse_str(html_entity_decode($parsed_from_url['query_string']), $query_vars);
                         if (empty($query_vars['mid'])) {
@@ -145,6 +148,7 @@ class GoogleDocs extends Shortcode
                             (! empty($iframe->attrs['width']) ? ' width='.intval($iframe->attrs['width']) : '').
                             ']';
                         break;
+                        // @pest-mutate-ignore: BreakToContinue
                     case 'fusiontables':
                         parse_str(html_entity_decode($parsed_from_url['query_string']), $query_vars);
                         $replacement_url = add_query_arg($query_vars, 'https://www.google.com/fusiontables/embedviz');
@@ -190,6 +194,7 @@ class GoogleDocs extends Shortcode
         ];
 
         switch ($type) {
+            // @pest-mutate-ignore: BreakToContinue
             case 'document':
                 $url = add_query_arg(
                     [
@@ -198,6 +203,7 @@ class GoogleDocs extends Shortcode
                     $attrs['url'].'/pub'
                 );
                 break;
+                // @pest-mutate-ignore: BreakToContinue
             case 'spreadsheet':
                 $url = add_query_arg(
                     [
@@ -207,6 +213,7 @@ class GoogleDocs extends Shortcode
                     $attrs['url'].'/pubhtml'
                 );
                 break;
+                // @pest-mutate-ignore: BreakToContinue
             case 'presentation':
                 $url = add_query_arg(
                     [
@@ -222,6 +229,7 @@ class GoogleDocs extends Shortcode
                     'webkitallowfullscreen' => 'true',
                 ];
                 break;
+                // @pest-mutate-ignore: BreakToContinue
             case 'form':
                 $url = add_query_arg(
                     [

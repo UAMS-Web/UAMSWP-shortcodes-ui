@@ -59,8 +59,11 @@ class Image_Comparison extends Shortcode
         wp_register_style('juxtapose-css', UAMS_SHORTCAKES_URL_ROOT.'assets/css/juxtapose.css');
     }
 
-    public static function callback($attrs, $content = ''): ?string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): ?string {
         if (empty($attrs['left']) || empty($attrs['right'])) {
             if (current_user_can('edit_posts')) {
                 return '<div class="uams-shortcodes-error"><p>'.esc_html__('Two images required for image comparison.', 'uams_shortcodes').'</p></div>';

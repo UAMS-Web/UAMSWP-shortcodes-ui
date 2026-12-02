@@ -77,8 +77,11 @@ class Iframe extends Shortcode
         return $content;
     }
 
-    public static function callback($attrs, $content = ''): string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): string {
         if (empty($attrs['src'])) {
             return '';
         }

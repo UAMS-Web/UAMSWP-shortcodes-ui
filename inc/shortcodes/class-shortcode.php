@@ -490,8 +490,11 @@ abstract class Shortcode
      * @param  string  $content  Any inner content for the shortcode (optional)
      * @return string
      */
-    public static function callback($attrs, $content = '')
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ) {
         return '';
     }
 

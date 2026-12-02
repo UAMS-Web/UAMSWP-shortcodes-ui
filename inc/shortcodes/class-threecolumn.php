@@ -94,8 +94,11 @@ class ThreeColumn extends Shortcode
     /**
      * return (not echo) our Three Column element
      */
-    public static function callback($attrs, $content = ''): string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): string {
         $attrs = array_merge(self::$defaults, $attrs);
 
         switch ($attrs['ratio']) {

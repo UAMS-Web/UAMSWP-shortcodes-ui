@@ -90,8 +90,11 @@ class RSS_Posts extends Shortcode
     /**
      * return (not echo) our Alert element
      */
-    public static function callback($attrs, $content = ''): string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): string {
         $attrs = (is_array($attrs))
             ? array_merge(self::$defaults, $attrs)
             : self::$defaults;

@@ -142,8 +142,11 @@ class BaseButton extends Shortcode
      * @param  array  $attrs
      * @param  string  $content
      */
-    public static function callback($attrs, $content = ''): string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): string {
         $attrs = (is_array($attrs))
             ? array_merge(self::$defaults, $attrs)
             : self::$defaults;

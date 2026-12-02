@@ -44,8 +44,11 @@ class Flickr extends Shortcode
         return $content;
     }
 
-    public static function callback($attrs, $content = ''): string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): string {
 
         if (empty($attrs['url']) || ! in_array(self::parse_url($attrs['url'], PHP_URL_HOST), self::$valid_hosts, true)) {
             return '';

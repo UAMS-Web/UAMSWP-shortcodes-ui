@@ -91,8 +91,11 @@ class PDF extends Shortcode
         return $post_mime_types;
     }
 
-    public static function callback($attrs, $content = ''): string
-    {
+    public static function callback(
+        $attrs,
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
+        $content = ''
+    ): string {
 
         if (! empty($attrs['attachment']) && get_post_mime_type(absint($attrs['attachment'])) === 'application/pdf') {
             $url = wp_get_attachment_url(absint($attrs['attachment']));

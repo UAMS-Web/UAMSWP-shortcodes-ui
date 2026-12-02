@@ -39,6 +39,10 @@
  *   `Asset_Proxy::allowed_hosts()` and `fetch_asset()`: the file declares no strict
  *   types, so PHP coerces the return value and the argument the same way. The
  *   `(string)` cast on a header that `reset()` returns follows the same rule.
+ * - `EmptyStringToNotEmpty` on the `$content = ''` default of `callback()` in the classes whose
+ *   `callback()` never reads `$content` (every shortcode class but Alert, Callout, IconBox,
+ *   Panel, Pullquote and TextBox, which a test below calls without the argument): WordPress
+ *   passes the enclosed content, and the method renders the same for any value of it.
  * - `EmptyStringToNotEmpty` on the `?? ''` defaults and the empty-host test in
  *   `Asset_Proxy`: the replacement text has no host, no `.pdf` extension and no
  *   host to compare, so every path ends as it does with `''`.
@@ -56,11 +60,17 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
+use UAMS_Shortcakes\Shortcodes\Alert;
+use UAMS_Shortcakes\Shortcodes\Callout;
 use UAMS_Shortcakes\Shortcodes\Facebook;
 use UAMS_Shortcakes\Shortcodes\GoogleDocs;
+use UAMS_Shortcakes\Shortcodes\IconBox;
 use UAMS_Shortcakes\Shortcodes\Image_Comparison;
+use UAMS_Shortcakes\Shortcodes\Panel;
 use UAMS_Shortcakes\Shortcodes\PDF;
+use UAMS_Shortcakes\Shortcodes\Pullquote;
 use UAMS_Shortcakes\Shortcodes\Shortcode;
+use UAMS_Shortcakes\Shortcodes\TextBox;
 
 use function Brain\Monkey\Actions\expectAdded;
 use function Brain\Monkey\Functions\when;
@@ -216,3 +226,17 @@ it('adds the proxy checkbox to the PDF fields when the CORS proxy filter is on',
         'description' => "External PDFs require proper Access-Control headers in order to embed. \nIf you are seeing &#039;An error occurred while loading the PDF&#039; errors, try this.",
     ]);
 });
+
+it('renders the same without a content argument as with an empty one', function (string $class, array $attrs): void {
+    // Brain Monkey's esc_attr stub raises a deprecation for the null Panel passes it.
+    when('esc_attr')->alias(fn ($text): string => htmlspecialchars((string) $text));
+
+    expect($class::callback($attrs))->toBe($class::callback($attrs, ''));
+})->with([
+    'Alert' => [Alert::class, ['customclass' => '']],
+    'Callout' => [Callout::class, ['customclass' => '']],
+    'IconBox' => [IconBox::class, ['customclass' => '']],
+    'Panel' => [Panel::class, ['heading' => 'Title', 'customclass' => '']],
+    'Pullquote' => [Pullquote::class, ['customclass' => '']],
+    'TextBox' => [TextBox::class, ['customclass' => '']],
+]);

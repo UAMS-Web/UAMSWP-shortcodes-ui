@@ -17,22 +17,27 @@ namespace UAMS_Shortcakes\Shortcodes;
 class LiveWhale extends Shortcode
 {
     /**
-     * declare default attributes
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
      */
-    private static array $defaults = [
-        'view' => 'all',
-        'group' => null,
-        'type' => null,
-        'audience' => null,
-        'tags' => null,
-        'exclude_tags' => null,
-        'only_starred' => null,
-        'include_repeats' => false,
-        'max' => 5,
-        'width' => 200,
-        'height' => 200,
-        'customclass' => null,
-    ];
+    private static function defaults(): array
+    {
+        return [
+            'view' => 'all',
+            'group' => null,
+            'type' => null,
+            'audience' => null,
+            'tags' => null,
+            'exclude_tags' => null,
+            'only_starred' => null,
+            'include_repeats' => false,
+            'max' => 5,
+            'width' => 200,
+            'height' => 200,
+            'customclass' => null,
+        ];
+    }
 
     const URL = 'https://calendar.uams.edu';
 
@@ -226,8 +231,8 @@ class LiveWhale extends Shortcode
         $content = ''
     ): string {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         global $defaultview, $group, $type, $audience, $tags, $excludetags, $starred, $repeats, $max, $width, $height, $customclasses;
 

@@ -14,34 +14,42 @@ namespace UAMS_Shortcakes\Shortcodes;
 
 class Callout extends Shortcode
 {
-    private static array $defaults = [
-        'heading' => null,
-        'headingtype' => 'p',
-        'headingicon' => null,
-        'url' => null,
-        'target' => false,
-        'textalign' => 'text-center',
-        'type' => 'basic',
-        'bgcolor' => 'uamsred',
-        'img' => null,
-        'imgcaption' => false,
-        // 'vidtype' => null,
-        // 'youtube' => null,
-        // 'vimeo' => null,
-        // 'vidsource' => null,
-        // 'autoplay' => null,
-        // 'fallbackimg' => null,
-        'imgoverlay' => null,
-        'textbgcolor' => null,
-        'imgback' => 'front',
-        'mediaposition' => null,
-        'textposition' => null,
-        'textwidth' => null,
-        'margin' => 'normal',
-        'padding' => 'padding-one',
-        'customclass' => null,
-        'fullscreen' => null,
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'heading' => null,
+            'headingtype' => 'p',
+            'headingicon' => null,
+            'url' => null,
+            'target' => false,
+            'textalign' => 'text-center',
+            'type' => 'basic',
+            'bgcolor' => 'uamsred',
+            'img' => null,
+            'imgcaption' => false,
+            // 'vidtype' => null,
+            // 'youtube' => null,
+            // 'vimeo' => null,
+            // 'vidsource' => null,
+            // 'autoplay' => null,
+            // 'fallbackimg' => null,
+            'imgoverlay' => null,
+            'textbgcolor' => null,
+            'imgback' => 'front',
+            'mediaposition' => null,
+            'textposition' => null,
+            'textwidth' => null,
+            'margin' => 'normal',
+            'padding' => 'padding-one',
+            'customclass' => null,
+            'fullscreen' => null,
+        ];
+    }
 
     public static function get_shortcode_ui_args(): array
     {
@@ -351,8 +359,8 @@ class Callout extends Shortcode
     public static function callback($attrs, $content = ''): string
     {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         $type = $attrs['type'];
 

@@ -50,6 +50,17 @@
  *   Panel: the id suffix is random, and no test can see which range it came from.
  * - `IncrementInteger` on the limit of `explode('-', $icon, 2)` in Alert: no icon
  *   name holds a second hyphen, so a limit of 3 splits the same way.
+ * - `RemoveFunctionCall` on `status_header()` and `header()`, and `ForeachEmptyIterable` on the
+ *   loop over the header lines, in `Asset_Proxy::handle_asset_proxy()`; `NotIdenticalToIdentical`,
+ *   `IfNegated` and `RemoveFunctionCall` on the send in
+ *   `UAMS_Shortcakes::action_ajax_shortcake_bakery_embed_reverse()`: each handler sends its response and
+ *   ends in `exit`, so no test runs past it. Everything the response holds is built in
+ *   `Asset_Proxy::proxy_response()` and `UAMS_Shortcakes::embed_reverse_result()`, which tests call
+ *   and compare in full. These comments sit on the line of the node they hide: a comment above a
+ *   node hides only the mutants inside it, never the node itself.
+ * - `DecrementInteger` and `IncrementInteger` on `Asset_Proxy::DEFAULT_MAX_BYTES`: a class constant
+ *   holds no line a test executes, so its mutants are never covered; `AssetProxyTest` pins the value
+ *   at 20 MiB.
  * - `TrueToFalse` on the include-path argument of `file_get_contents()` in
  *   `Shortcode::uams_shortcodes_get_contents()`: every caller passes an absolute path under
  *   `UAMS_SHORTCAKES_PATH`, which PHP opens without searching the include path.

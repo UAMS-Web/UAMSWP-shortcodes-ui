@@ -14,7 +14,26 @@ declare(strict_types=1);
 use Brain\Monkey\Functions;
 use UAMS_Shortcakes\Asset_Proxy;
 use UAMS_Shortcakes\Shortcodes\Alert;
+use UAMS_Shortcakes\Shortcodes\BaseButton;
+use UAMS_Shortcakes\Shortcodes\Button;
+use UAMS_Shortcakes\Shortcodes\Callout;
+use UAMS_Shortcakes\Shortcodes\Flickr;
+use UAMS_Shortcakes\Shortcodes\IconBox;
+use UAMS_Shortcakes\Shortcodes\Image_Comparison;
+use UAMS_Shortcakes\Shortcodes\Lead;
+use UAMS_Shortcakes\Shortcodes\LiveWhale;
+use UAMS_Shortcakes\Shortcodes\LiveWhale_Widget;
+use UAMS_Shortcakes\Shortcodes\Map;
+use UAMS_Shortcakes\Shortcodes\PDF;
+use UAMS_Shortcakes\Shortcodes\ProgressBar;
+use UAMS_Shortcakes\Shortcodes\Pullquote;
 use UAMS_Shortcakes\Shortcodes\Shortcode;
+use UAMS_Shortcakes\Shortcodes\SoundCloud;
+use UAMS_Shortcakes\Shortcodes\ThreeColumn;
+use UAMS_Shortcakes\Shortcodes\Twitter;
+use UAMS_Shortcakes\Shortcodes\TwoColumn;
+use UAMS_Shortcakes\Shortcodes\Vimeo;
+use UAMS_Shortcakes\Shortcodes\YouTubeUI;
 
 use function Brain\Monkey\Filters\expectApplied;
 use function Brain\Monkey\Functions\when;
@@ -125,7 +144,7 @@ it('registers each class under its tag, runs its setup and its Shortcake UI', fu
     stubWordPress();
     Functions\expect('add_shortcode')->once()->with('fakeloadershortcode', Mockery::type(Closure::class));
     Functions\expect('shortcode_ui_register_for_shortcode')->once()->with('fakeloadershortcode', ['label' => 'Fake']);
-    setLoaderProperty($this->shortcakes, 'internal_shortcode_classes', [FakeLoaderShortcode::class]);
+    when('apply_filters')->alias(fn (string $tag, $value) => $tag === 'uams_shortcodes_shortcode_classes' ? [FakeLoaderShortcode::class] : $value);
 
     $this->shortcakes->action_init_register_shortcodes();
 
@@ -136,11 +155,87 @@ it('registers no Shortcake UI for a class that has none', function (): void {
     stubWordPress();
     when('add_shortcode')->justReturn();
     Functions\expect('shortcode_ui_register_for_shortcode')->never();
-    setLoaderProperty($this->shortcakes, 'internal_shortcode_classes', [FakeNoUiLoaderShortcode::class]);
+    when('apply_filters')->alias(fn (string $tag, $value) => $tag === 'uams_shortcodes_shortcode_classes' ? [FakeNoUiLoaderShortcode::class] : $value);
 
     $this->shortcakes->action_init_register_shortcodes();
 
     expect(FakeLoaderShortcode::$calls)->toBe(['setup_actions']);
+});
+
+it('registers these shortcode classes by default, in this order', function (): void {
+    $classes = (new ReflectionMethod(UAMS_Shortcakes::class, 'internal_shortcode_classes'))->invoke($this->shortcakes);
+
+    expect($classes)->toBe([
+        Button::class,
+        IconBox::class,
+        Map::class,
+        Alert::class,
+        BaseButton::class,
+        Callout::class,
+        Pullquote::class,
+        ProgressBar::class,
+        Lead::class,
+        TwoColumn::class,
+        ThreeColumn::class,
+        Flickr::class,
+        Image_Comparison::class,
+        PDF::class,
+        SoundCloud::class,
+        Twitter::class,
+        Vimeo::class,
+        YouTubeUI::class,
+        LiveWhale::class,
+        LiveWhale_Widget::class,
+    ]);
+});
+
+it('offers the embed button by default', function (): void {
+    expectApplied('shortcake_bakery_show_add_embed')->once()->with(true)->andReturn(false);
+
+    $this->shortcakes->action_admin_enqueue_scripts();
+});
+
+it('ends an embed reversal request without a nonce or without embed code', function (array $post): void {
+    Functions\expect('check_ajax_referer')->never();
+
+    expect($this->shortcakes->embed_reverse_result($post))->toBeNull();
+})->with([
+    'no nonce' => [['custom_embed_code' => '<b>x</b>', 'post_id' => '4']],
+    'no embed code' => [['_wpnonce' => 'n', 'post_id' => '4']],
+    'empty nonce' => [['_wpnonce' => '', 'custom_embed_code' => '<b>x</b>']],
+    'empty embed code' => [['_wpnonce' => 'n', 'custom_embed_code' => '']],
+    'neither' => [[]],
+]);
+
+it('checks the nonce, reverses the embed code and passes the result through both hooks', function (): void {
+    $order = [];
+    Functions\expect('check_ajax_referer')->once()->with('embed-reverse', '_wpnonce')->andReturnUsing(function () use (&$order): void {
+        $order[] = 'nonce';
+    });
+    when('wp_unslash')->alias(fn ($value): string => 'unslashed:'.$value);
+    when('apply_filters')->alias(function (string $tag, $value, $code = null, $post_id = null) use (&$order) {
+        if ($tag === 'shortcake_bakery_embed_reversal') {
+            $order[] = 'filter:'.$code.':'.$post_id;
+
+            return $value + ['filtered' => true];
+        }
+
+        return $value;
+    });
+    Functions\expect('do_action')->once()->withArgs(function (string $tag, array $result, string $code, int $post_id) use (&$order): bool {
+        $order[] = 'action';
+
+        return $tag === 'shortcake_bakery_reversed_embed'
+            && $result['filtered'] === true
+            && $code === 'unslashed:<b>x</b>'
+            && $post_id === 12;
+    });
+
+    $result = $this->shortcakes->embed_reverse_result(['_wpnonce' => 'n', 'custom_embed_code' => '<b>x</b>', 'post_id' => '12']);
+
+    expect($result['filtered'])->toBeTrue()
+        ->and($result['success'])->toBeFalse()
+        ->and($order)->toBe(['nonce', 'filter:unslashed:<b>x</b>:12', 'action']);
 });
 
 it('prints the admin dependencies only in the admin', function (): void {

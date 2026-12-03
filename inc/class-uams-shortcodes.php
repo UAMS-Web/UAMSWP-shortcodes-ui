@@ -31,43 +31,49 @@ class UAMS_Shortcakes
 {
     private static ?UAMS_Shortcakes $instance = null;
 
-    private bool $shortcake_bakery_embeds = true;
-
-    private array $internal_shortcode_classes = [
-        /* UAMS Originals */
-        Button::class,
-        IconBox::class,
-        Map::class,
-        // 'UAMS_Shortcakes\Shortcodes\TextBox',
-        /* Originally from NCSU */
-        Alert::class,
-        BaseButton::class,
-        Callout::class,
-        Pullquote::class,
-        // 'UAMS_Shortcakes\Shortcodes\Panel',
-        ProgressBar::class,
-        Lead::class,
-        TwoColumn::class,
-        ThreeColumn::class,
-        /* Originally from Shortcode Bakery */
-        Flickr::class,
-        Image_Comparison::class,
-        PDF::class,
-        SoundCloud::class,
-        Twitter::class,
-        Vimeo::class, // Updated to new shortcode
-        // 'UAMS_Shortcakes\Shortcodes\YouTube', //Original
-        YouTubeUI::class, // Updated to new shortcode
-        /* Unused from Shortcode Bakery */
-        // 'UAMS_Shortcakes\Shortcodes\Facebook',
-        // 'UAMS_Shortcakes\Shortcodes\GoogleDocs',
-        // 'UAMS_Shortcakes\Shortcodes\Iframe',
-        // 'UAMS_Shortcakes\Shortcodes\Instagram',
-        // 'UAMS_Shortcakes\Shortcodes\Scribd',
-        // 'UAMS_Shortcakes\Shortcodes\Script',
-        LiveWhale::class,
-        LiveWhale_Widget::class,
-    ];
+    /**
+     * The shortcode classes the plugin registers, before the `uams_shortcodes_shortcode_classes` filter.
+     *
+     * @return list<class-string>
+     */
+    private function internal_shortcode_classes(): array
+    {
+        return [
+            /* UAMS Originals */
+            Button::class,
+            IconBox::class,
+            Map::class,
+            // 'UAMS_Shortcakes\Shortcodes\TextBox',
+            /* Originally from NCSU */
+            Alert::class,
+            BaseButton::class,
+            Callout::class,
+            Pullquote::class,
+            // 'UAMS_Shortcakes\Shortcodes\Panel',
+            ProgressBar::class,
+            Lead::class,
+            TwoColumn::class,
+            ThreeColumn::class,
+            /* Originally from Shortcode Bakery */
+            Flickr::class,
+            Image_Comparison::class,
+            PDF::class,
+            SoundCloud::class,
+            Twitter::class,
+            Vimeo::class, // Updated to new shortcode
+            // 'UAMS_Shortcakes\Shortcodes\YouTube', //Original
+            YouTubeUI::class, // Updated to new shortcode
+            /* Unused from Shortcode Bakery */
+            // 'UAMS_Shortcakes\Shortcodes\Facebook',
+            // 'UAMS_Shortcakes\Shortcodes\GoogleDocs',
+            // 'UAMS_Shortcakes\Shortcodes\Iframe',
+            // 'UAMS_Shortcakes\Shortcodes\Instagram',
+            // 'UAMS_Shortcakes\Shortcodes\Scribd',
+            // 'UAMS_Shortcakes\Shortcodes\Script',
+            LiveWhale::class,
+            LiveWhale_Widget::class,
+        ];
+    }
 
     private $registered_shortcode_classes = [];
 
@@ -155,7 +161,7 @@ class UAMS_Shortcakes
 
         $this->registered_shortcode_classes = apply_filters(
             'uams_shortcodes_shortcode_classes',
-            $this->internal_shortcode_classes
+            $this->internal_shortcode_classes()
         );
         foreach ($this->registered_shortcode_classes as $class) {
             $shortcode_tag = $class::get_shortcode_tag();
@@ -252,7 +258,7 @@ class UAMS_Shortcakes
     // Shortcake Bakery embed code
     public function action_admin_enqueue_scripts(): void
     {
-        if (apply_filters('shortcake_bakery_show_add_embed', $this->shortcake_bakery_embeds)) {
+        if (apply_filters('shortcake_bakery_show_add_embed', true)) {
             wp_enqueue_script('shortcake-bakery-add-embed-media-frame', plugin_dir_url(__DIR__).'assets/js/build/shortcake-bakery-add-embed-media-frame.js', ['media-views', 'shortcode-ui']);
             $strings = [
                 'text' => [
@@ -287,13 +293,30 @@ class UAMS_Shortcakes
     // }
     public function action_ajax_shortcake_bakery_embed_reverse(): void
     {
-        if (empty($_POST['_wpnonce']) || empty($_POST['custom_embed_code'])) {
-            exit;
+        $result = $this->embed_reverse_result($_POST);
+
+        // The call below sends the response and the request ends in exit, so no test can run it.
+        if ($result !== null) { // @pest-mutate-ignore: NotIdenticalToIdentical, IfNegated
+            wp_send_json($result); // @pest-mutate-ignore: RemoveFunctionCall
+        }
+
+        exit;
+    }
+
+    /**
+     * The response to an embed reversal request, or null when the request has no nonce or no embed code.
+     *
+     * @param  array<string, mixed>  $post  The request parameters, as in $_POST
+     */
+    public function embed_reverse_result(array $post): ?array
+    {
+        if (empty($post['_wpnonce']) || empty($post['custom_embed_code'])) {
+            return null;
         }
 
         check_ajax_referer('embed-reverse', '_wpnonce');
-        $post_id = intval($_POST['post_id']);
-        $provided_embed_code = wp_unslash($_POST['custom_embed_code']);
+        $post_id = intval($post['post_id']);
+        $provided_embed_code = wp_unslash($post['custom_embed_code']);
         $result = $this->reverse_embed($provided_embed_code);
 
         /**
@@ -314,8 +337,7 @@ class UAMS_Shortcakes
          */
         do_action('shortcake_bakery_reversed_embed', $result, $provided_embed_code, $post_id);
 
-        wp_send_json($result);
-        exit;
+        return $result;
     }
 
     /**

@@ -270,3 +270,83 @@ it('accepts a response code that arrives as a string', function (): void {
 
     expect(Asset_Proxy::get_instance()->fetch_asset('https://www.example.test/a.pdf'))->toBe('%PDF-1.7');
 });
+
+it('caps the relayed PDF at 20 MiB by default', function (): void {
+    expect(Asset_Proxy::DEFAULT_MAX_BYTES)->toBe(20 * 1024 * 1024);
+});
+
+/**
+ * The refusal the proxy returns: a status with nothing to send.
+ *
+ * @return array{status: int, headers: list<string>, body: string}
+ */
+function assetProxyRefusal(int $status): array
+{
+    return ['status' => $status, 'headers' => [], 'body' => ''];
+}
+
+it('refuses a request with no URL without checking a nonce', function (array $request): void {
+    Functions\expect('wp_verify_nonce')->never();
+
+    expect(Asset_Proxy::get_instance()->proxy_response($request))->toBe(assetProxyRefusal(403));
+})->with([
+    'no url' => [['_nonce' => 'n']],
+    'url that is not a string' => [['url' => ['x.pdf'], '_nonce' => 'n']],
+    'empty url' => [['url' => '', '_nonce' => 'n']],
+]);
+
+it('checks the nonce for the URL, and checks an empty one when none was sent', function (array $request, string $nonce): void {
+    Functions\expect('wp_verify_nonce')->once()->with($nonce, 'asset-proxy-https://www.example.test/a.pdf')->andReturn(false);
+    // Everything else would allow the request, so only the nonce can refuse it.
+    assetProxyFilters(['uams_shortcodes_pdf_enable_cors_proxy' => true]);
+    when('wp_safe_remote_get')->justReturn(assetProxyResponse());
+
+    expect(Asset_Proxy::get_instance()->proxy_response($request))->toBe(assetProxyRefusal(403));
+})->with([
+    'nonce sent' => [['url' => 'https://www.example.test/a.pdf', '_nonce' => 'abc'], 'abc'],
+    'no nonce' => [['url' => 'https://www.example.test/a.pdf'], ''],
+    'nonce that is not a string' => [['url' => 'https://www.example.test/a.pdf', '_nonce' => ['abc']], ''],
+]);
+
+it('unslashes the URL and the nonce before using them', function (): void {
+    when('wp_unslash')->alias(fn ($value): string|array => str_replace('!', '', $value));
+    Functions\expect('wp_verify_nonce')->once()->with('abc', 'asset-proxy-https://www.example.test/a.pdf')->andReturn(false);
+
+    Asset_Proxy::get_instance()->proxy_response(['url' => 'https://www.example.test/a.pdf!', '_nonce' => 'a!bc']);
+});
+
+it('refuses a request when the proxy is disabled or the URL is not allowed', function (bool $enabled, string $url): void {
+    when('wp_verify_nonce')->justReturn(1);
+    assetProxyFilters(['uams_shortcodes_pdf_enable_cors_proxy' => $enabled]);
+    Functions\expect('wp_safe_remote_get')->never();
+
+    expect(Asset_Proxy::get_instance()->proxy_response(['url' => $url, '_nonce' => 'n']))->toBe(assetProxyRefusal(403));
+})->with([
+    'disabled' => [false, 'https://www.example.test/a.pdf'],
+    'host not allowed' => [true, 'https://other.test/a.pdf'],
+    'not a pdf' => [true, 'https://www.example.test/a.txt'],
+]);
+
+it('answers 502 when the fetch fails', function (): void {
+    when('wp_verify_nonce')->justReturn(1);
+    assetProxyFilters(['uams_shortcodes_pdf_enable_cors_proxy' => true]);
+    when('wp_safe_remote_get')->justReturn(new Asset_Proxy_WP_Error_Stub);
+
+    expect(Asset_Proxy::get_instance()->proxy_response(['url' => 'https://www.example.test/a.pdf', '_nonce' => 'n']))->toBe(assetProxyRefusal(502));
+});
+
+it('relays an allowed PDF with only the three headers the proxy sets', function (): void {
+    when('wp_verify_nonce')->justReturn(1);
+    assetProxyFilters(['uams_shortcodes_pdf_enable_cors_proxy' => true]);
+    when('wp_safe_remote_get')->justReturn(assetProxyResponse(200, 'application/pdf', '%PDF-1.7 body'));
+
+    expect(Asset_Proxy::get_instance()->proxy_response(['url' => 'https://www.example.test/a.pdf', '_nonce' => 'n']))->toBe([
+        'status' => 200,
+        'headers' => [
+            'Content-Type: application/pdf',
+            'Content-Length: 13',
+            'X-Content-Type-Options: nosniff',
+        ],
+        'body' => '%PDF-1.7 body',
+    ]);
+});

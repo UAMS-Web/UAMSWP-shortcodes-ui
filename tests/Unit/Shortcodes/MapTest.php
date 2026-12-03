@@ -68,14 +68,31 @@ it('sanitizes each comma-separated custom class', function (): void {
 });
 
 it('lists the same building codes in the UI as the callback accepts', function (): void {
-    $property = new ReflectionProperty(Map::class, 'buildingcode');
-    $accepted = $property->getValue();
+    $accepted = (new ReflectionMethod(Map::class, 'building_codes'))->invoke(null);
     $options = array_map(strval(...), array_keys(array_column(Map::get_attributes(), null, 'attr')['building']['options']));
 
     sort($accepted);
     sort($options);
 
     expect($options)->toBe($accepted)->and($accepted)->toHaveCount(44);
+});
+
+it('accepts every building code the UI lists', function (): void {
+    $codes = array_keys(array_column(Map::get_attributes(), null, 'attr')['building']['options']);
+
+    expect($codes)->toHaveCount(44);
+
+    foreach ($codes as $code) {
+        $html = Map::callback(['building' => (string) $code]);
+
+        expect($html)->toContain('src="//maps.uams.edu/full-screen/?marker='.$code.'"')
+            ->not->toContain('is not supported');
+    }
+});
+
+it('renders the same for attributes that are not an array as for none', function (): void {
+    expect(Map::callback('x'))->toBe('required attribute "building" missing')
+        ->and(Map::callback(null))->toBe(Map::callback([]));
 });
 
 it('describes its Shortcake attributes', function (): void {

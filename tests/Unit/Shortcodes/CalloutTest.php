@@ -295,6 +295,19 @@ it('renders the image callout without an image or caption by default', function 
         ->and(calloutUnexpected($errors))->toBe([]);
 });
 
+it('uses the padding-one class when no padding is given', function (): void {
+    [$html] = calloutRender(['type' => 'img', 'mediaposition' => 'top', 'fullscreen' => false]);
+
+    expect($html)->toContain('<div class="callout-content media-top padding-one">');
+});
+
+it('renders the background image callout without an image and without a PHP error', function (): void {
+    [$html, $errors] = calloutRender(['type' => 'bgimg', 'fullscreen' => false]);
+
+    expect($html)->toContain('<div class="bgimg" style="background: url(https://img.test/-full.jpg);"></div>')
+        ->and(calloutUnexpected($errors))->toBe([]);
+});
+
 it('falls back to the padding-one class when the image callout padding is emptied', function (): void {
     [$html] = calloutRender(['type' => 'img', 'mediaposition' => 'top', 'padding' => '', 'fullscreen' => false]);
 

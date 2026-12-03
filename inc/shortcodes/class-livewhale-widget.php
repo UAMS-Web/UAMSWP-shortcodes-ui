@@ -16,14 +16,6 @@ namespace UAMS_Shortcakes\Shortcodes;
  */
 class LiveWhale_Widget extends Shortcode
 {
-    /**
-     * declare default attributes
-     */
-    private static array $defaults = [
-        'id' => null,
-        'customclass' => null,
-    ];
-
     const URL = 'https://calendar.uams.edu';
 
     /**
@@ -79,9 +71,10 @@ class LiveWhale_Widget extends Shortcode
         // @pest-mutate-ignore: EmptyStringToNotEmpty
         $content = ''
     ): string {
-        $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+        // Both attributes are read through isset() and empty(), so an absent one and a null default read alike.
+        if (! is_array($attrs)) {
+            $attrs = [];
+        }
 
         global $id, $customclasses;
 

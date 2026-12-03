@@ -31,6 +31,11 @@ it('renders the player wrapper around the iframe for a watch url', function (): 
         ->toBe('<div class="nc-video-player" role="region" aria-label="video" tabindex=-1><div class="tube-wrapper"><iframe class="shortcake-bakery-responsive" data-uams-youtube-type="single" data-uams-youtube="hDlpVFDmXrc" width="640" height="360" frameborder="0" allowfullscreen="1" src="https://youtube.com/embed/hDlpVFDmXrc?rel=0"></iframe></div></div>');
 });
 
+it('accepts the bare youtube.com host', function (): void {
+    expect(YouTubeUI::callback(['url' => 'https://youtube.com/watch?v=hDlpVFDmXrc']))
+        ->toContain('data-uams-youtube="hDlpVFDmXrc"');
+});
+
 it('takes the embed id from the path of a short url', function (): void {
     expect(YouTubeUI::callback(['url' => 'https://youtu.be/nc7F_qv3eI8']))
         ->toContain('data-uams-youtube="nc7F_qv3eI8"')

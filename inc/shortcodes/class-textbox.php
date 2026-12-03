@@ -19,14 +19,21 @@ class TextBox extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'background' => 'none',
-        'imagebg' => null,
-        'txtcolor' => 'dark',
-        'titletxt' => null,
-        'fullscreen' => false,
-        'customclass' => '',
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'background' => 'none',
+            'imagebg' => null,
+            'titletxt' => null,
+            'fullscreen' => false,
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -115,8 +122,8 @@ class TextBox extends Shortcode
     public static function callback($attrs, $content = ''): string
     {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         // Valid types only
         if (! empty($attrs['background'])) {

@@ -19,16 +19,22 @@ class BaseButton extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'color' => null,
-        'btncontent' => '',
-        'title' => '',
-        'url' => null,
-        'target' => null,
-        'size' => null,
-        'displayblock' => null,
-        'customclass' => null,
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'color' => null,
+            'btncontent' => '',
+            'title' => '',
+            'url' => null,
+            'target' => null,
+            'size' => null,
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -148,8 +154,8 @@ class BaseButton extends Shortcode
         $content = ''
     ): string {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         $customclasses = [];
 

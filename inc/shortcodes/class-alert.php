@@ -19,11 +19,18 @@ class Alert extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'type' => 'info',
-        'dismiss' => false,
-        'customclass' => null,
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'dismiss' => false,
+            'customclass' => null,
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -86,7 +93,7 @@ class Alert extends Shortcode
      */
     public static function callback($attrs, $content = ''): string
     {
-        $attrs = array_merge(self::$defaults, $attrs);
+        $attrs = array_merge(self::defaults(), $attrs);
 
         // Valid types only
         if (! empty($attrs['type'])) {

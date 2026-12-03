@@ -18,12 +18,19 @@ class Pullquote extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'cite' => null,
-        'color' => 'uamsred',
-        'align' => 'alignleft',
-        'customclass' => null,
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'color' => 'uamsred',
+            'align' => 'alignleft',
+            'customclass' => null,
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -95,7 +102,7 @@ class Pullquote extends Shortcode
      */
     public static function callback($attrs, $content = ''): string
     {
-        $attrs = array_merge(self::$defaults, $attrs);
+        $attrs = array_merge(self::defaults(), $attrs);
 
         if (! empty($attrs['cite'])) {
             $cite = '<cite>'.sanitize_text_field($attrs['cite']).'</cite>';

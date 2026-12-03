@@ -18,12 +18,20 @@ class TwoColumn extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'col1' => '',
-        'col2' => '',
-        'ratio' => 'half-half',
-        'customclass' => '',
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'col1' => '',
+            'col2' => '',
+            'ratio' => 'half-half',
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -92,7 +100,7 @@ class TwoColumn extends Shortcode
         // @pest-mutate-ignore: EmptyStringToNotEmpty
         $content = ''
     ): string {
-        $attrs = array_merge(self::$defaults, $attrs);
+        $attrs = array_merge(self::defaults(), $attrs);
 
         switch ($attrs['ratio']) {
             // @pest-mutate-ignore: BreakToContinue

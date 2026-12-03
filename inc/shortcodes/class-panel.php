@@ -18,14 +18,20 @@ class Panel extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'heading' => null,
-        'headingtype' => 'p',
-        'type' => 'panel-default',
-        'state' => 'static',
-        'style' => 'bootstrap',
-        'customclass' => '',
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'heading' => null,
+            'state' => 'static',
+            'style' => 'bootstrap',
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -126,8 +132,8 @@ class Panel extends Shortcode
     public static function callback($attrs, $content = ''): string
     {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         // Only headings or p. Otherwise, default to p.
         if (! empty($attrs['headingtype'])) {

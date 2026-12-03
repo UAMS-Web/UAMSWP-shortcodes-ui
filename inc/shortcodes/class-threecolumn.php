@@ -18,13 +18,21 @@ class ThreeColumn extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'col1' => '',
-        'col2' => '',
-        'col3' => '',
-        'ratio' => 'third-third-third',
-        'customclass' => '',
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'col1' => '',
+            'col2' => '',
+            'col3' => '',
+            'ratio' => 'third-third-third',
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -99,7 +107,7 @@ class ThreeColumn extends Shortcode
         // @pest-mutate-ignore: EmptyStringToNotEmpty
         $content = ''
     ): string {
-        $attrs = array_merge(self::$defaults, $attrs);
+        $attrs = array_merge(self::defaults(), $attrs);
 
         switch ($attrs['ratio']) {
             // @pest-mutate-ignore: BreakToContinue

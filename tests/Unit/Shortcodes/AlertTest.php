@@ -28,6 +28,24 @@ it('renders an info alert with the info icon by default', function (): void {
         ->not->toContain('data-dismiss');
 });
 
+it('renders without a PHP error when no custom class is given', function (): void {
+    $messages = [];
+    set_error_handler(function (int $no, string $str) use (&$messages): bool {
+        $messages[] = $str;
+
+        return true;
+    });
+
+    try {
+        $html = Alert::callback([], 'Body');
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($html)->toBe(Alert::callback(['customclass' => ''], 'Body'))
+        ->and($messages)->toBe([]);
+});
+
 it('falls back to info for a type that is not allowed', function (): void {
     expect(Alert::callback(['type' => 'bogus', 'customclass' => ''], 'x'))->toContain('alert-info');
 });

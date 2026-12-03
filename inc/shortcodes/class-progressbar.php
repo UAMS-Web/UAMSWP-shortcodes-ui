@@ -18,12 +18,20 @@ class ProgressBar extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'complete' => null,
-        'type' => 'progress-bar-default',
-        'style' => 'default',
-        'customclass' => null,
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'complete' => '50',
+            'type' => 'progress-bar-default',
+            'style' => 'default',
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -98,7 +106,7 @@ class ProgressBar extends Shortcode
         // @pest-mutate-ignore: EmptyStringToNotEmpty
         $content = ''
     ): string {
-        $attrs = array_merge(self::$defaults, $attrs);
+        $attrs = array_merge(self::defaults(), $attrs);
 
         switch ($attrs['style']) {
             // @pest-mutate-ignore: BreakToContinue

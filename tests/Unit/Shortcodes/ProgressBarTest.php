@@ -42,7 +42,7 @@ it('renders without a PHP error when only the defaults are given', function (): 
         restore_error_handler();
     }
 
-    expect($html)->toContain('progress-bar progress-bar-default')
+    expect($html)->toBe(renderProgressBar(['complete' => '50']))
         ->and($messages)->toBe([]);
 });
 

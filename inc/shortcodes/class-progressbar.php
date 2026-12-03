@@ -26,7 +26,7 @@ class ProgressBar extends Shortcode
     private static function defaults(): array
     {
         return [
-            'complete' => '',
+            'complete' => '50',
             'type' => 'progress-bar-default',
             'style' => 'default',
             'customclass' => '',

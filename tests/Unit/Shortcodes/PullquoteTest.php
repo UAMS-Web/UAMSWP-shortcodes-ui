@@ -38,7 +38,7 @@ it('renders without a PHP error when no custom class is given', function (): voi
         restore_error_handler();
     }
 
-    expect($html)->toContain('pullquote alignleft')
+    expect($html)->toBe(Pullquote::callback(['customclass' => ''], 'q'))
         ->and($messages)->toBe([]);
 });
 

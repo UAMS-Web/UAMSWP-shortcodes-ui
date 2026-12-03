@@ -17,16 +17,14 @@ namespace UAMS_Shortcakes\Shortcodes;
 class Map extends Shortcode
 {
     /**
-     * declare default attributes
+     * The building codes the map accepts, the same keys the Shortcake select lists.
+     *
+     * @return list<string>
      */
-    private static array $defaults = [
-        'building' => null,
-        'width' => '100%',
-        'height' => '480px',
-        'customclass' => null,
-    ];
-
-    private static array $buildingcode = ['127', '116', '117', '118', '119', '120', '121', '122', '123', '124', '125', '128', '129', '126', '131', '130', '132', '133', '134', '135', '136', '137', '138', '139', '141', '142', '143', '144', '145', '146', '147', '148', '149', '150', '151', '152', '153', '154', '155', '2', '3', '4', '7', '6'];
+    private static function building_codes(): array
+    {
+        return ['127', '116', '117', '118', '119', '120', '121', '122', '123', '124', '125', '128', '129', '126', '131', '130', '132', '133', '134', '135', '136', '137', '138', '139', '141', '142', '143', '144', '145', '146', '147', '148', '149', '150', '151', '152', '153', '154', '155', '2', '3', '4', '7', '6'];
+    }
 
     const URL = '//maps.uams.edu/full-screen/?marker=';
 
@@ -149,15 +147,16 @@ class Map extends Shortcode
         // @pest-mutate-ignore: EmptyStringToNotEmpty
         $content = ''
     ): string {
-        $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+        // Every attribute is read through isset(), so an absent one and a null default read alike.
+        if (! is_array($attrs)) {
+            $attrs = [];
+        }
 
         $customclasses = [];
 
         if (isset($attrs['building'])) {
             $building = esc_attr($attrs['building']);
-            if (! in_array($building, self::$buildingcode)) {
+            if (! in_array($building, self::building_codes())) {
                 return sprintf('Building "%s" is not supported', $building);
             }
         } else {

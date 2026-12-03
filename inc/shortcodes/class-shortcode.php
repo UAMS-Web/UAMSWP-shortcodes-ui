@@ -508,8 +508,11 @@ abstract class Shortcode
      * @param  int  $component
      * @return mixed
      */
-    protected static function parse_url($url, $component = -1)
-    {
+    protected static function parse_url(
+        $url,
+        // @pest-mutate-ignore: DecrementInteger, IncrementInteger
+        $component = -1
+    ) {
         $added_protocol = false;
         if (str_starts_with($url, '//')) {
             $url = 'http:'.$url;

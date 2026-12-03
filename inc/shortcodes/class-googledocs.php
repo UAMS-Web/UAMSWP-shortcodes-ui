@@ -6,7 +6,15 @@ namespace UAMS_Shortcakes\Shortcodes;
 
 class GoogleDocs extends Shortcode
 {
-    private static array $valid_hosts = ['docs.google.com', 'www.google.com'];
+    /**
+     * The hosts a source URL may point at.
+     *
+     * @return list<string>
+     */
+    private static function valid_hosts(): array
+    {
+        return ['docs.google.com', 'www.google.com'];
+    }
 
     public static function get_shortcode_ui_args(): array
     {
@@ -73,7 +81,7 @@ class GoogleDocs extends Shortcode
         if ($iframes) {
             $replacements = [];
             foreach ($iframes as $iframe) {
-                if (! in_array(self::parse_url($iframe->attrs['src'], PHP_URL_HOST), self::$valid_hosts, true)) {
+                if (! in_array(self::parse_url($iframe->attrs['src'], PHP_URL_HOST), self::valid_hosts(), true)) {
                     continue;
                 }
 
@@ -272,7 +280,7 @@ class GoogleDocs extends Shortcode
      */
     private static function parse_from_url($url): ?array
     {
-        if (! in_array(self::parse_url($url, PHP_URL_HOST), self::$valid_hosts, true)) {
+        if (! in_array(self::parse_url($url, PHP_URL_HOST), self::valid_hosts(), true)) {
             return null;
         }
 

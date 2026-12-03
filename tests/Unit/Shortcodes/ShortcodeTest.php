@@ -17,9 +17,9 @@ use function Brain\Monkey\Functions\when;
  */
 class ShortcodeProbe extends Shortcode
 {
-    public static function expose_parse_url(string $url, int $component = -1): mixed
+    public static function expose_parse_url(string $url, int ...$component): mixed
     {
-        return self::parse_url($url, $component);
+        return self::parse_url($url, ...$component);
     }
 
     public static function expose_parse_iframes(string $content): mixed

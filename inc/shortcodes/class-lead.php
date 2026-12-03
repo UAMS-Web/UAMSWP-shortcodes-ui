@@ -18,9 +18,17 @@ class Lead extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'customclass' => '',
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -64,8 +72,8 @@ class Lead extends Shortcode
     public static function callback($attrs, $content = ''): string
     {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         $customclass = implode(' ', array_map(sanitize_html_class(...), explode(',', $attrs['customclass'])));
 

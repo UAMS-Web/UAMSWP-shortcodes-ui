@@ -6,7 +6,15 @@ namespace UAMS_Shortcakes\Shortcodes;
 
 class Flickr extends Shortcode
 {
-    private static array $valid_hosts = ['flickr.com', 'www.flickr.com'];
+    /**
+     * The hosts a source URL may point at.
+     *
+     * @return list<string>
+     */
+    private static function valid_hosts(): array
+    {
+        return ['flickr.com', 'www.flickr.com'];
+    }
 
     public static function get_shortcode_ui_args(): array
     {
@@ -30,7 +38,7 @@ class Flickr extends Shortcode
         if ($iframes) {
             $replacements = [];
             foreach ($iframes as $iframe) {
-                if (! in_array(self::parse_url($iframe->attrs['src'], PHP_URL_HOST), self::$valid_hosts, true)) {
+                if (! in_array(self::parse_url($iframe->attrs['src'], PHP_URL_HOST), self::valid_hosts(), true)) {
                     continue;
                 }
 
@@ -50,7 +58,7 @@ class Flickr extends Shortcode
         $content = ''
     ): string {
 
-        if (empty($attrs['url']) || ! in_array(self::parse_url($attrs['url'], PHP_URL_HOST), self::$valid_hosts, true)) {
+        if (empty($attrs['url']) || ! in_array(self::parse_url($attrs['url'], PHP_URL_HOST), self::valid_hosts(), true)) {
             return '';
         }
 

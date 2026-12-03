@@ -6,7 +6,15 @@ namespace UAMS_Shortcakes\Shortcodes;
 
 class YouTubeUI extends Shortcode
 {
-    private static array $valid_hosts = ['www.youtube.com', 'youtube.com', 'youtu.be'];
+    /**
+     * The hosts a source URL may point at.
+     *
+     * @return list<string>
+     */
+    private static function valid_hosts(): array
+    {
+        return ['www.youtube.com', 'youtube.com', 'youtu.be'];
+    }
 
     public static function get_shortcode_ui_args(): array
     {
@@ -30,7 +38,7 @@ class YouTubeUI extends Shortcode
         if ($iframes) {
             $replacements = [];
             foreach ($iframes as $iframe) {
-                if (! in_array(self::parse_url($iframe->attrs['src'], PHP_URL_HOST), self::$valid_hosts, true)) {
+                if (! in_array(self::parse_url($iframe->attrs['src'], PHP_URL_HOST), self::valid_hosts(), true)) {
                     continue;
                 }
 
@@ -61,7 +69,7 @@ class YouTubeUI extends Shortcode
         }
 
         $host = self::parse_url($attrs['url'], PHP_URL_HOST);
-        if (! in_array($host, self::$valid_hosts, true)) {
+        if (! in_array($host, self::valid_hosts(), true)) {
             return '';
         }
 
@@ -70,7 +78,7 @@ class YouTubeUI extends Shortcode
         if ($host === 'youtu.be') { // Short url format: https://youtu.be/nc7F_qv3eI8
             $embed_id = trim(self::parse_url($attrs['url'], PHP_URL_PATH), '/');
 
-        } elseif (in_array($host, self::$valid_hosts, true)) { // https://www.youtube.com/watch?v=hDlpVFDmXrc
+        } elseif (in_array($host, self::valid_hosts(), true)) { // https://www.youtube.com/watch?v=hDlpVFDmXrc
             $path = self::parse_url($attrs['url'], PHP_URL_PATH);
 
             $query = self::parse_url(str_replace(['&amp;', '&#038;'], '&', $attrs['url']), PHP_URL_QUERY);

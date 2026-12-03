@@ -18,13 +18,20 @@ class RSS_Posts extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'feed' => null,
-        'number' => '3',
-        'display' => 'grid',
-        'customclass' => '',
-        'author' => false,
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'number' => '3',
+            'display' => 'grid',
+            'customclass' => '',
+            'author' => false,
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -96,8 +103,8 @@ class RSS_Posts extends Shortcode
         $content = ''
     ): string {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         // Only grid or list. Otherwise, default to grid.
         $display = ($attrs['display'] === 'grid' || $attrs['display'] === 'list') ? sanitize_text_field($attrs['display']) : 'grid';

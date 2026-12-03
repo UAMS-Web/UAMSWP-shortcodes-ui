@@ -28,7 +28,7 @@ class Alert extends Shortcode
     {
         return [
             'dismiss' => false,
-            'customclass' => null,
+            'customclass' => '',
         ];
     }
 

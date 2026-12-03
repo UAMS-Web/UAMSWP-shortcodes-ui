@@ -28,6 +28,24 @@ it('uses the lowercase class name as its shortcode tag', function (): void {
     expect(ProgressBar::get_shortcode_tag())->toBe('progressbar');
 });
 
+it('renders without a PHP error when only the defaults are given', function (): void {
+    $messages = [];
+    set_error_handler(function (int $no, string $str) use (&$messages): bool {
+        $messages[] = $str;
+
+        return true;
+    });
+
+    try {
+        $html = ProgressBar::callback([]);
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($html)->toContain('progress-bar progress-bar-default')
+        ->and($messages)->toBe([]);
+});
+
 it('renders the default style with a screen-reader-only value', function (): void {
     $html = (string) preg_replace('/>\s+</', '><', trim(renderProgressBar()));
 

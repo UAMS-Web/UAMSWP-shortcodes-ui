@@ -24,6 +24,24 @@ it('renders the quote hidden from assistive technology with the defaults', funct
     );
 });
 
+it('renders without a PHP error when no custom class is given', function (): void {
+    $messages = [];
+    set_error_handler(function (int $no, string $str) use (&$messages): bool {
+        $messages[] = $str;
+
+        return true;
+    });
+
+    try {
+        $html = Pullquote::callback([], 'q');
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($html)->toContain('pullquote alignleft')
+        ->and($messages)->toBe([]);
+});
+
 it('keeps each allowed alignment', function (string $align): void {
     expect(Pullquote::callback(['align' => $align, 'customclass' => ''], 'q'))->toContain('class="pullquote '.$align.' ');
 })->with(['alignleft', 'aligncenter', 'alignright']);

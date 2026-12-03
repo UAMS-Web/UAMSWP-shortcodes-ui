@@ -26,9 +26,8 @@ class Pullquote extends Shortcode
     private static function defaults(): array
     {
         return [
-            'color' => 'uamsred',
             'align' => 'alignleft',
-            'customclass' => null,
+            'customclass' => '',
         ];
     }
 

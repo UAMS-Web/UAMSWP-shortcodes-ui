@@ -58,6 +58,10 @@
  *   `Asset_Proxy::proxy_response()` and `UAMS_Shortcakes::embed_reverse_result()`, which tests call
  *   and compare in full. These comments sit on the line of the node they hide: a comment above a
  *   node hides only the mutants inside it, never the node itself.
+ * - `DecrementInteger` and `IncrementInteger` on the `$component = -1` default of
+ *   `Shortcode::parse_url()`: the signature line is not an executable line, so PCOV reports
+ *   both mutants uncovered although `ShortcodeTest.php` kills them (a component of 0 returns
+ *   the scheme, and -2 throws). The comment sits above the parameter, which holds only them.
  * - `DecrementInteger` and `IncrementInteger` on `Asset_Proxy::DEFAULT_MAX_BYTES`: a class constant
  *   holds no line a test executes, so its mutants are never covered; `AssetProxyTest` pins the value
  *   at 20 MiB.

@@ -297,6 +297,9 @@ it('refuses a request with no URL without checking a nonce', function (array $re
 
 it('checks the nonce for the URL, and checks an empty one when none was sent', function (array $request, string $nonce): void {
     Functions\expect('wp_verify_nonce')->once()->with($nonce, 'asset-proxy-https://www.example.test/a.pdf')->andReturn(false);
+    // Everything else would allow the request, so only the nonce can refuse it.
+    assetProxyFilters(['uams_shortcodes_pdf_enable_cors_proxy' => true]);
+    when('wp_safe_remote_get')->justReturn(assetProxyResponse());
 
     expect(Asset_Proxy::get_instance()->proxy_response($request))->toBe(assetProxyRefusal(403));
 })->with([

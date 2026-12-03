@@ -22,10 +22,7 @@ class Callout extends Shortcode
     private static function defaults(): array
     {
         return [
-            'heading' => null,
             'headingtype' => 'p',
-            'headingicon' => null,
-            'url' => null,
             'target' => false,
             'textalign' => 'text-center',
             'type' => 'basic',
@@ -38,15 +35,12 @@ class Callout extends Shortcode
             // 'vidsource' => null,
             // 'autoplay' => null,
             // 'fallbackimg' => null,
-            'imgoverlay' => null,
             'textbgcolor' => null,
             'imgback' => 'front',
             'mediaposition' => null,
             'textposition' => null,
             'textwidth' => null,
             'margin' => 'normal',
-            'padding' => 'padding-one',
-            'customclass' => null,
             'fullscreen' => null,
         ];
     }

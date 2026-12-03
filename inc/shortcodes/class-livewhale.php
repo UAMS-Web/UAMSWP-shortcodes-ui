@@ -25,17 +25,11 @@ class LiveWhale extends Shortcode
     {
         return [
             'view' => 'all',
-            'group' => null,
-            'type' => null,
-            'audience' => null,
-            'tags' => null,
-            'exclude_tags' => null,
             'only_starred' => null,
             'include_repeats' => false,
             'max' => 5,
             'width' => 200,
             'height' => 200,
-            'customclass' => null,
         ];
     }
 

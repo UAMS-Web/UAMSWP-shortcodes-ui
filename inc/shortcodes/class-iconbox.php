@@ -19,14 +19,17 @@ class IconBox extends Shortcode
     /**
      * declare default attributes
      */
-    private static array $defaults = [
-        'type' => 'default',
-        'bgcolor' => 'none',
-        'heading' => null,
-        'headingicon' => null,
-        'url' => null,
-        'customclass' => '',
-    ];
+    /**
+     * The default value of each attribute.
+     *
+     * @return array<string, mixed>
+     */
+    private static function defaults(): array
+    {
+        return [
+            'customclass' => '',
+        ];
+    }
 
     /**
      * gets the arguments needed for shortcake
@@ -120,8 +123,8 @@ class IconBox extends Shortcode
     public static function callback($attrs, $content = ''): string
     {
         $attrs = (is_array($attrs))
-            ? array_merge(self::$defaults, $attrs)
-            : self::$defaults;
+            ? array_merge(self::defaults(), $attrs)
+            : self::defaults();
 
         // Valid types only
         if (! empty($attrs['type'])) {

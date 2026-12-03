@@ -58,6 +58,25 @@ it('ignores the image when the background is not image or no image is set', func
         ->and(TextBox::callback(['background' => 'image', 'customclass' => ''], 'x'))->not->toContain('background-image');
 });
 
+it('renders the image background without an image and without a PHP error', function (): void {
+    $messages = [];
+    set_error_handler(function (int $no, string $str) use (&$messages): bool {
+        $messages[] = $str;
+
+        return true;
+    });
+
+    try {
+        $html = TextBox::callback(['background' => 'image', 'customclass' => ''], 'x');
+    } finally {
+        restore_error_handler();
+    }
+
+    expect($html)->toContain('text-box-wrapper image ')
+        ->not->toContain('background-image')
+        ->and($messages)->toBe([]);
+});
+
 it('adds the full width class when fullscreen is truthy', function (): void {
     expect(TextBox::callback(['fullscreen' => true, 'customclass' => ''], 'x'))->toContain('none dark uams-full-width ')
         ->and(TextBox::callback(['fullscreen' => '', 'customclass' => ''], 'x'))->not->toContain('uams-full-width');

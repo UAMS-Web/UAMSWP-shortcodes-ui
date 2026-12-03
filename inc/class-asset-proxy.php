@@ -20,6 +20,10 @@ class Asset_Proxy
      * Largest PDF the proxy will relay, in bytes, before the
      * `uams_shortcodes_asset_proxy_max_bytes` filter.
      */
+    // A class constant holds no line a test executes, so its two integer mutants are never covered;
+    // AssetProxyTest pins the value at 20 MiB.
+    // @pest-mutate-ignore: DecrementInteger
+    // @pest-mutate-ignore: IncrementInteger
     public const DEFAULT_MAX_BYTES = 20971520;
 
     private static ?Asset_Proxy $instance = null;
@@ -180,34 +184,68 @@ class Asset_Proxy
         return $body;
     }
 
-    public function handle_asset_proxy(): void
+    /**
+     * The response to a proxy request: a status, the header lines to send and the body.
+     *
+     * A request is refused with 403 without a valid nonce for the URL, with the proxy
+     * disabled or for a URL that is not allowed, and with 502 when the fetch fails.
+     *
+     * @param  array<string, mixed>  $request  The request parameters, as in $_REQUEST
+     * @return array{status: int, headers: list<string>, body: string}
+     */
+    public function proxy_response(array $request): array
     {
-        $asset_url = isset($_REQUEST['url']) && is_string($_REQUEST['url']) ? wp_unslash($_REQUEST['url']) : '';
-        $security_check = isset($_REQUEST['_nonce']) && is_string($_REQUEST['_nonce']) ? wp_unslash($_REQUEST['_nonce']) : '';
+        $asset_url = isset($request['url']) && is_string($request['url']) ? wp_unslash($request['url']) : '';
+        $security_check = isset($request['_nonce']) && is_string($request['_nonce']) ? wp_unslash($request['_nonce']) : '';
 
         if ($asset_url === '' || ! wp_verify_nonce($security_check, 'asset-proxy-'.$asset_url)) {
-            status_header(403);
-            exit();
+            return self::empty_response(403);
         }
 
         if (! self::is_enabled() || ! self::is_allowed_url($asset_url)) {
-            status_header(403);
-            exit();
+            return self::empty_response(403);
         }
 
         $body = $this->fetch_asset($asset_url);
 
         if ($body === null) {
-            status_header(502);
-            exit();
+            return self::empty_response(502);
         }
 
         // Only these headers are sent; nothing from the upstream response is forwarded.
-        header('Content-Type: application/pdf');
-        header('Content-Length: '.strlen($body));
-        header('X-Content-Type-Options: nosniff');
+        return [
+            'status' => 200,
+            'headers' => [
+                'Content-Type: application/pdf',
+                'Content-Length: '.strlen($body),
+                'X-Content-Type-Options: nosniff',
+            ],
+            'body' => $body,
+        ];
+    }
 
-        echo $body;
+    /**
+     * A response with a status and nothing to send.
+     *
+     * @return array{status: int, headers: list<string>, body: string}
+     */
+    private static function empty_response(int $status): array
+    {
+        return ['status' => $status, 'headers' => [], 'body' => ''];
+    }
+
+    public function handle_asset_proxy(): void
+    {
+        $response = $this->proxy_response($_REQUEST);
+
+        // The calls below send the response and the request ends in exit, so no test can run them.
+        status_header($response['status']); // @pest-mutate-ignore: RemoveFunctionCall
+
+        foreach ($response['headers'] as $line) { // @pest-mutate-ignore: ForeachEmptyIterable
+            header($line); // @pest-mutate-ignore: RemoveFunctionCall
+        }
+
+        echo $response['body'];
 
         exit;
     }

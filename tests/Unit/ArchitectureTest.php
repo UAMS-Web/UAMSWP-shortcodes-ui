@@ -31,8 +31,9 @@ Composer::loader()->addPsr4('UAMS_Shortcakes_Arch_Fixture\\', [__DIR__.'/../Fixt
  * Only a name defined in the test process can be forbidden: the arch plugin
  * resolves a function name to the function before it matches a call, and
  * finds nothing for one that is not defined. So `dd` (not defined here)
- * cannot be ruled on, and a WordPress function is defined only once a test has
- * mocked it, so a rule on one would pass or fail by test order.
+ * cannot be ruled on. Of the WordPress functions, only the hook functions
+ * Brain Monkey's setUp() defines are seen in every run; any other is defined
+ * only once a test mocks it, so a rule on one would pass or fail by test order.
  */
 const FORBIDDEN_DEBUG_CALLS = ['eval', 'var_dump', 'print_r'];
 

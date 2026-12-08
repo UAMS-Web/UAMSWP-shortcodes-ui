@@ -1,7 +1,5 @@
 <!-- cspell:ignore UAMS UAMSWP -->
 
-Written against v0.7.0.
-
 At the end of this walkthrough a page shows a callout box, inserted through the editor's form rather than typed by hand.
 
 **Note:** Shortcake works in the classic editor. In the block editor there is no form: a shortcode is typed into a Shortcode block by hand, with the tags and attributes in [Shortcodes](Shortcodes.md).

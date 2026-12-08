@@ -1,7 +1,5 @@
 <!-- cspell:ignore uams UAMSWP -->
 
-Written against v0.7.0.
-
 - [The dashboard says Shortcake is required](#the-dashboard-says-shortcake-is-required)
 - [The dashboard says PHP 8.2 is required](#the-dashboard-says-php-82-is-required)
 - [There is no Add Post Element button](#there-is-no-add-post-element-button)

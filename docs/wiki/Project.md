@@ -1,7 +1,5 @@
 <!-- cspell:ignore NCSU UAMS UAMSWP -->
 
-Written against v0.7.0.
-
 UAMSWP Shortcodes UI is developed by UAMS Web Services in [UAMS-Web/UAMSWP-shortcodes-ui](https://github.com/UAMS-Web/UAMSWP-shortcodes-ui). It began as NC State's NCSU Shortcodes by OIT Design and borrows several embeds from [Shortcake Bakery](https://github.com/wp-shortcake/shortcake-bakery); the [README](https://github.com/UAMS-Web/UAMSWP-shortcodes-ui#credits) has the credits.
 
 ## Reporting a problem

@@ -10,6 +10,15 @@
     <!--
         No WordPress and no database: WordPress functions are mocked with Brain Monkey.
     -->
+    <php>
+        <!--
+            The architecture test parses every file under inc/, which takes the
+            suite's peak past PHP's 128M default (measured on macOS, PHP 8.4:
+            the suite passes at 144M and runs out at 128M; without that test it
+            passes at 96M).
+        -->
+        <ini name="memory_limit" value="256M"/>
+    </php>
     <testsuites>
         <testsuite name="Unit">
             <directory suffix="Test.php">./tests/Unit</directory>

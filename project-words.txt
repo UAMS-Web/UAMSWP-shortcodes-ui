@@ -588,6 +588,7 @@ uamshealth
 uamshealthmu
 uamsnow
 uamspeople
+uamswp
 uamswppusher
 uasys
 ueberdosis

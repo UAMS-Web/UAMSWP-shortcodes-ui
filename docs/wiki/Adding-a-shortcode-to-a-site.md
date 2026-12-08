@@ -1,7 +1,5 @@
 <!-- cspell:ignore autoloaded Dashicon dashicons kses uams -->
 
-Written against v0.7.0.
-
 A theme or another plugin can add its own shortcode to the editor's element grid, or switch back on one of the shortcodes the plugin carries but does not register (listed under [Not registered](Shortcodes.md#not-registered)). Both go through one filter.
 
 ## Switching an unregistered shortcode back on

@@ -1,7 +1,5 @@
 <!-- cspell:ignore uams youtubeui -->
 
-Written against v0.7.0.
-
 The filters and actions a theme or plugin can use to change what the plugin registers and how its shortcodes behave. Add a filter before WordPress's `init` action unless the entry says otherwise.
 
 ## Registration

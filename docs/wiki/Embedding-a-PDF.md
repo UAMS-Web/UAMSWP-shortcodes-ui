@@ -1,7 +1,5 @@
 <!-- cspell:ignore uams -->
 
-Written against v0.7.0.
-
 The `[pdf]` shortcode shows a PDF inside the page in the plugin's own PDF.js viewer, so readers can page through it without downloading it.
 
 ## From the media library

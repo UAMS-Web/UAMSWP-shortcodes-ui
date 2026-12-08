@@ -1,7 +1,5 @@
 <!-- cspell:ignore aligncenter alignleft alignright autoplay basebutton bgimg btncontent customclass displayblock headingicon headingtype iconbox imgback imgcaption imgoverlay livewhale mediaposition mostlyleft mostlyright nomargin Pullquote Scribd soundcloud textalign textbgcolor textposition textwidth thinmargin threecolumn threequarters twocolumn twothirds uams wolfpackred youtubeui -->
 
-Written against v0.7.0.
-
 Every shortcode the plugin registers, with the attributes the Shortcake editor writes for it. Each one is added from **Add Post Element** in the classic editor (see [Adding your first shortcode](Adding-your-first-shortcode.md)), and can also be typed by hand with the same tag and attributes.
 
 - **Tags** are the lowercased class name (`Image_Comparison` becomes `[image_comparison]`). A site can rename one with the `uams_shortcodes_shortcode_tag` filter ([Hooks](Hooks.md)).

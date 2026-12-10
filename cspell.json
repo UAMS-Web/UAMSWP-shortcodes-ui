@@ -14,7 +14,14 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    // `pdfjs` is the name of the vendored folder `assets/lib/pdfjs` and the `pdfjs-dist` package,
+    // which the CodeQL caller names to leave the folder out of the analysis.
+    "overrides": [
+        {
+            "filename": ".github/workflows/codeql.yml",
+            "words": ["pdfjs"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at

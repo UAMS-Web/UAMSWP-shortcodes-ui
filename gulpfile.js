@@ -2,7 +2,6 @@ var gulp = require('gulp'),
     plumber = require('gulp-plumber'),
     concat = require('gulp-concat'),
     sass = require('gulp-sass')(require('sass')),
-    sassGlob = require('gulp-sass-glob'),
     minifyCss = require('gulp-clean-css'),
     stripCssComments = require('gulp-strip-css-comments').default;
 
@@ -15,7 +14,6 @@ function style() {
                 this.emit('end');
             }
         }))
-        .pipe(sassGlob())
         .pipe(sass())
         .pipe(stripCssComments())
         .pipe(minifyCss())
@@ -29,7 +27,6 @@ function admin() {
                 this.emit('end');
             }
         }))
-        .pipe(sassGlob())
         .pipe(sass())
         .pipe(stripCssComments())
         .pipe(minifyCss())

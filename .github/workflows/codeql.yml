@@ -40,7 +40,7 @@ jobs:
       contents: read
       security-events: write
       actions: read
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/codeql.yml@v0.35.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/codeql.yml@v0.36.0
     with:
       paths-ignore: |
         assets/lib/pdfjs

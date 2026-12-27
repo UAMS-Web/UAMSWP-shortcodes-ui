@@ -239,7 +239,11 @@ class Asset_Proxy
         $response = $this->proxy_response($_REQUEST);
 
         // The calls below send the response and the request ends in exit, so no test can run them.
-        status_header($response['status']); // @pest-mutate-ignore: RemoveFunctionCall
+        // The marker sits inside the call: after its semicolon it would also cover the loop below.
+        // owner: @joshdaugherty, review: 2027-01-27
+        status_header( // @pest-mutate-ignore: RemoveFunctionCall
+            $response['status']
+        );
 
         foreach ($response['headers'] as $line) { // @pest-mutate-ignore: ForeachEmptyIterable
             header($line); // @pest-mutate-ignore: RemoveFunctionCall

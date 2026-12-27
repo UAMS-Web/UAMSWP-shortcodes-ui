@@ -36,6 +36,6 @@ test('composer mutate mutates the plugin source with a relative path and no proc
 
     expect($composer['scripts']['mutate'])->toBe([
         'Composer\\Config::disableProcessTimeout',
-        '@php vendor/bin/pest --mutate --covered-only --path=inc',
+        '@php vendor/bin/pest --mutate --path=inc',
     ]);
 });

@@ -35,3 +35,27 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** A default-off switch in the plugin that each site enables in its own code: adds a setting and a code path that no live page exercises. Sending the option unconditionally: changes the embed for every caller to match two deployed copies, with nothing showing the embed reads it.
 
 **Companion.** #23, #126, #142 and #143 on GitHub hold the full reasoning.
+
+## 2026-12-24 CI switches on the `phpcs` and `guard` jobs (#224)
+
+**Decision.** The shared chain's `phpcs` job (WordPress security sniffs) and `guard` job (a tracked file that looks like a secret or personal data) are switched on. This is one decision for every public repository with an open ticket on these jobs. The builds are #236 (`phpcs`) and #237 (`guard`).
+
+**Why.** `phpcs` is the only check of the PHP for WordPress security issues, since CodeQL has no PHP support; it costs one configuration and a first-run baseline. `guard` is cheap and needs no repository change.
+
+**Rejected.** `guard` alone: leaves the PHP unchecked. Deciding ticket by ticket.
+
+**Residual.** The number of findings on the first `phpcs` run is unknown until #236 measures it.
+
+**Companion.** [#224](https://github.com/UAMS-Web/UAMSWP-shortcodes-ui/issues/224).
+
+## 2026-12-24 `composer mutate` drops `--covered-only` (#226)
+
+**Decision.** `--covered-only` comes out of the `mutate` Composer script, as decided on 2026-11-18 for mutation runs generally. The build is #238.
+
+**Why.** A full pass without the flag measured clean on #191 (4246 mutants, 0 uncovered), so the flag now only hides regressions.
+
+**Rejected.** Keeping the flag: the weekly full pass cannot see code that loses its coverage.
+
+**Residual.** None measured; the next full pass confirms the result.
+
+**Companion.** [#226](https://github.com/UAMS-Web/UAMSWP-shortcodes-ui/issues/226).

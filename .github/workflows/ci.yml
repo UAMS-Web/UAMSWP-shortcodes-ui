@@ -5,7 +5,8 @@ name: CI
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
 # carry a copy that drifts. The call switches on the two jobs only a plugin runs
-# (`floor-lint`, `download-archive`), runs on Linux only, mutates the plugin source under `inc/`
+# (`floor-lint`, `download-archive`) and `guard`, which fails on a tracked file named like a
+# secret or a data export, runs on Linux only, mutates the plugin source under `inc/`
 # (a pull request and a push mutate only the PHP files they change), and runs the plugin's unit
 # suite as `composer test:unit`. `phpcs` stays off: this plugin has no PHPCS configuration. The
 # `changed-tests` job keeps its default, `tests/Unit`: the unit suite mocks WordPress with Brain
@@ -49,7 +50,7 @@ jobs:
   checks:
     # Pinned to a release tag of the shared chain, never a branch: a change to the chain reaches
     # this plugin only when the tag here moves. v0.9.0 is the first tag that carries the plugin inputs.
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.37.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.41.0
     with:
       linux-only: true
       mutate-paths: inc
@@ -58,6 +59,7 @@ jobs:
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      guard: true
       pest-command: composer test:unit
 
   # A plain job beside the shared call: the chain has no JavaScript job. It is listed in the
